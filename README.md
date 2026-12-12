@@ -3,7 +3,7 @@
 一个基于 [d3-sankey](https://github.com/d3/d3-sankey) 的纯前端桑基图（流向图）生成与编辑网站。
 无需后端、无需构建，打开网址即可在线绘制、编辑、导入与导出桑基图。
 
-> 在线地址：`https://rose5221.github.io/sankey-editor/`
+> 在线地址：<https://rose5221.github.io/sankey-editor/>　·　GitHub 仓库：<https://github.com/rose5221/sankey-editor>
 
 ![Sankey Studio 界面预览](docs/preview.png)
 
