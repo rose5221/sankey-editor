@@ -199,10 +199,9 @@ td.num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;pad
 #canvas.is-hovering .link.is-hot{stroke-opacity:.85}
 #canvas .node{cursor:pointer}
 #canvas .node.is-dragging{opacity:.9}
-#canvas .node-label{font-weight:600}
-#canvas .node-value{fill:#6b7280}
-#canvas .chart-title{font-weight:700}
-#canvas .chart-subtitle{fill:#6b7280}
+#canvas .node-label{font-weight:500}
+#canvas .label-block{pointer-events:none}
+#canvas .label-pill{pointer-events:none}
 
 /* ---------- toast ---------- */
 .toast{

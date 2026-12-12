@@ -9,6 +9,9 @@ export function createEmptyState() {
       align: 'justify',
       curve: 'bump',
       labelMode: 'value',
+      labelStyle: 'text',
+      colorMode: 'index',
+      showSub: true,
       nodeWidth: 18,
       nodePadding: 14,
       linkOpacity: 0.45,
@@ -64,24 +67,33 @@ export function normalizeState(raw) {
   const rawNodes = Array.isArray(raw.nodes) ? raw.nodes : [];
   const used = {};
   out.nodes = rawNodes.map(function (n, i) {
-    let id, name;
+    let id, name, sub = '';
     if (typeof n === 'string') {
       id = n;
       name = n;
     } else if (n && typeof n === 'object') {
       id = n.id !== undefined && n.id !== null ? String(n.id) : 'n' + (i + 1);
       name = n.name !== undefined && n.name !== null ? String(n.name) : id;
+      if (n.sub !== undefined && n.sub !== null && String(n.sub).trim()) sub = String(n.sub).trim();
+      else if (n.en !== undefined && n.en !== null && String(n.en).trim()) sub = String(n.en).trim();
     } else {
       id = 'n' + (i + 1);
       name = '节点 ' + (i + 1);
     }
+    // "名称|English" shorthand for a bilingual node label.
+    if (!sub && name.indexOf('|') >= 0) {
+      const chunks = name.split('|');
+      name = chunks[0].trim();
+      sub = chunks.slice(1).join('|').trim();
+    }
+    if (!name) name = id;
     if (used[id]) {
       let k = 2;
       while (used[id + '_' + k]) k++;
       id = id + '_' + k;
     }
     used[id] = true;
-    return { id: id, name: name };
+    return { id: id, name: name, sub: sub };
   });
 
   const byName = {};

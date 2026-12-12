@@ -44,6 +44,7 @@ function cacheElements() {
     'nodes-body', 'links-body', 'chart-title', 'chart-subtitle', 'link-src', 'link-dst',
     'link-value', 'data-text', 'data-format', 'toast', 'file-json', 'file-csv',
     'canvas-banner', 'empty-state', 'st-theme', 'st-align', 'st-curve', 'st-label-mode',
+    'st-label-style', 'st-color-mode', 'st-show-sub',
     'st-node-width', 'st-node-width-val', 'st-node-padding', 'st-node-padding-val',
     'st-link-opacity', 'st-link-opacity-val', 'st-font-size', 'st-font-size-val',
     'st-gradient', 'st-manual-order', 'st-bg', 'st-canvas', 'stage-canvas-size'
@@ -242,9 +243,12 @@ function updateNodeValues() {
 function syncStyleControls() {
   const o = state.options;
   els['st-theme'].value = o.theme;
+  els['st-color-mode'].value = o.colorMode;
   els['st-align'].value = o.align;
   els['st-curve'].value = o.curve;
   els['st-label-mode'].value = o.labelMode;
+  els['st-label-style'].value = o.labelStyle;
+  els['st-show-sub'].checked = o.showSub !== false;
   els['st-node-width'].value = o.nodeWidth;
   els['st-node-width-val'].textContent = o.nodeWidth;
   els['st-node-padding'].value = o.nodePadding;
@@ -336,7 +340,8 @@ function bindEvents() {
 function bindStyleControls() {
   const simple = [
     ['st-theme', 'theme'], ['st-align', 'align'], ['st-curve', 'curve'],
-    ['st-label-mode', 'labelMode'], ['st-bg', 'background']
+    ['st-label-mode', 'labelMode'], ['st-label-style', 'labelStyle'],
+    ['st-color-mode', 'colorMode'], ['st-bg', 'background']
   ];
   simple.forEach(function (pair) {
     els[pair[0]].addEventListener('change', function () {
@@ -366,6 +371,9 @@ function bindStyleControls() {
 
   els['st-gradient'].addEventListener('change', function () {
     setOption('gradient', els['st-gradient'].checked);
+  });
+  els['st-show-sub'].addEventListener('change', function () {
+    setOption('showSub', els['st-show-sub'].checked);
   });
   els['st-manual-order'].addEventListener('change', function () {
     setOption('manualOrder', els['st-manual-order'].checked);
@@ -664,21 +672,16 @@ function zoomBy(factor) {
 }
 
 function fitView() {
-  const graph = chartInfo && chartInfo.layout ? chartInfo.layout.graph : null;
-  if (!graph || !graph.nodes.length) return;
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  graph.nodes.forEach(function (n) {
-    minX = Math.min(minX, n.x0); maxX = Math.max(maxX, n.x1);
-    minY = Math.min(minY, n.y0); maxY = Math.max(maxY, n.y1);
-  });
-  const bw = Math.max(1, maxX - minX);
-  const bh = Math.max(1, maxY - minY);
+  const bounds = chartInfo && chartInfo.viewBounds;
+  if (!bounds) return;
+  const bw = Math.max(1, bounds.x1 - bounds.x0);
+  const bh = Math.max(1, bounds.y1 - bounds.y0);
   const rect = els['canvas-wrap'].getBoundingClientRect();
-  const vw = Math.max(120, rect.width - 60);
-  const vh = Math.max(120, rect.height - 60);
+  const vw = Math.max(120, rect.width - 40);
+  const vh = Math.max(120, rect.height - 40);
   const k = Math.min(vw / bw, vh / bh, 1.4);
-  const tx = (vw - bw * k) / 2 - minX * k + 30;
-  const ty = (vh - bh * k) / 2 - minY * k + 30;
+  const tx = (vw - bw * k) / 2 - bounds.x0 * k + 20;
+  const ty = (vh - bh * k) / 2 - bounds.y0 * k + 20;
   const target = d3.zoomIdentity.translate(tx, ty).scale(k);
   d3.select(els.canvas).transition().duration(280).call(zoomBehavior.transform, target);
 }

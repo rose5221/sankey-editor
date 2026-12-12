@@ -156,11 +156,17 @@ export function parseTable(text) {
   const links = [];
   const idByName = {};
   function nodeId(rawName) {
-    const name = String(rawName).trim();
+    let name = String(rawName).trim();
+    let sub = '';
+    if (name.indexOf('|') >= 0) {
+      const chunks = name.split('|');
+      name = chunks[0].trim();
+      sub = chunks.slice(1).join('|').trim();
+    }
     if (!idByName[name]) {
       const id = 'n' + (nodes.length + 1);
       idByName[name] = id;
-      nodes.push({ id: id, name: name });
+      nodes.push({ id: id, name: name, sub: sub });
     }
     return idByName[name];
   }

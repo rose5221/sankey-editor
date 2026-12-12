@@ -56,6 +56,36 @@ for (const key of Object.keys(SAMPLES)) {
   check('validation passes', validateState(state).level !== 'error', validateState(state).message);
 }
 
+console.log('\neditorial / block labels');
+const crowd = normalizeState(SAMPLES.crowd);
+const crowdSvg = buildStandaloneSvg(crowd, { width: 1600, height: 900, scale: 1 });
+check('crowd sample renders 28 node groups', (crowdSvg.match(/class="node"/g) || []).length === 28);
+check('crowd sample renders 100 links', (crowdSvg.match(/class="link"/g) || []).length === 100);
+check('crowd sample renders 8 end blocks', (crowdSvg.match(/class="label-block"/g) || []).length === 8);
+check('crowd sample shows column percentages', crowdSvg.indexOf('54%') !== -1 && crowdSvg.indexOf('27%') !== -1 && crowdSvg.indexOf('19%') !== -1);
+check('crowd sample shows bilingual subtitles', crowdSvg.indexOf('Youth · 19-44') !== -1 && crowdSvg.indexOf('Sports') !== -1);
+const blockRects = crowdSvg.match(/class="label-block" x="([\d.-]+)" y="[\d.-]+" width="([\d.]+)"/g) || [];
+const insideCanvas = blockRects.every(function (m) {
+  const x = Number(/x="([\d.-]+)"/.exec(m)[1]);
+  const w = Number(/width="([\d.]+)"/.exec(m)[1]);
+  return x >= 0 && x + w <= 1600;
+});
+check('block labels stay inside the canvas', blockRects.length === 8 && insideCanvas, JSON.stringify(blockRects.slice(0, 2)));
+check('block labels do not contain NaN', crowdSvg.indexOf('NaN') === -1);
+
+const parkEditorial = normalizeState(SAMPLES.park);
+const parkSvg = buildStandaloneSvg(parkEditorial, { width: 1600, height: 900, scale: 1 });
+check('park preset uses 5 end blocks', (parkSvg.match(/class="label-block"/g) || []).length === 5);
+check('park preset keeps middle pill labels', (parkSvg.match(/class="label-pill"/g) || []).length === 8);
+
+const plain = normalizeState(SAMPLES.energy);
+const plainSvg = buildStandaloneSvg(plain, { width: 1600, height: 900, scale: 1 });
+check('text label style still renders node labels', (plainSvg.match(/class="node-label"/g) || []).length > 20);
+check('text label style has no blocks', plainSvg.indexOf('label-block') === -1);
+
+const withBilingual = normalizeState({ nodes: [{ id: 'x', name: '地铁|Metro' }, { id: 'y', name: '办公|Office' }], links: [{ source: 'x', target: 'y', value: 3 }] });
+check('name|English shorthand fills node.sub', withBilingual.nodes[0].name === '地铁' && withBilingual.nodes[0].sub === 'Metro');
+
 console.log('\nCSV parsing');
 const parsed = parseTable('来源,去向,数值\n地铁,办公区,320\n公交,研发楼,120\n地铁,办公区,80');
 check('header detected', parsed.nodes.length === 4 && parsed.links.length === 3, JSON.stringify(parsed.nodes));

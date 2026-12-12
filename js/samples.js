@@ -1,4 +1,5 @@
 export const SAMPLE_LIST = [
+  { key: 'crowd', name: '人群桑基图', desc: '人群画像 → 需求偏好 → 体验价值（杂志风）' },
   { key: 'park', name: '园区客流分析', desc: '来源 → 出行方式 → 去向 → 总量' },
   { key: 'energy', name: '能源生产与消费', desc: '一次能源 → 转换 → 终端消费' },
   { key: 'funding', name: '资金流向', desc: '资金来源 → 用途 → 预期产出' },
@@ -6,23 +7,798 @@ export const SAMPLE_LIST = [
 ];
 
 export const SAMPLES = {
+  crowd: {
+    "title": "人群桑基图",
+    "subtitle": "线上线下综合调研，数据样本全面 · 单位：%（占总体样本）",
+    "nodes": [
+      {
+        "id": "a1",
+        "name": "青年",
+        "sub": "Youth · 19-44"
+      },
+      {
+        "id": "a2",
+        "name": "中年",
+        "sub": "Middle-aged · 45-60"
+      },
+      {
+        "id": "a3",
+        "name": "老年",
+        "sub": "Elderly · 61+"
+      },
+      {
+        "id": "a4",
+        "name": "青少年",
+        "sub": "Teens · 3-18"
+      },
+      {
+        "id": "m1",
+        "name": "徒步空间",
+        "sub": "Hiking Space"
+      },
+      {
+        "id": "m2",
+        "name": "观鸟栈道",
+        "sub": "Birding Boardwalk"
+      },
+      {
+        "id": "m3",
+        "name": "情绪关怀",
+        "sub": "Emotional Care"
+      },
+      {
+        "id": "m4",
+        "name": "安全优先",
+        "sub": "Safety First"
+      },
+      {
+        "id": "m5",
+        "name": "户外露营",
+        "sub": "Camping"
+      },
+      {
+        "id": "m6",
+        "name": "荒野寻宝打卡",
+        "sub": "Wilderness Quest"
+      },
+      {
+        "id": "m7",
+        "name": "休息设施",
+        "sub": "Rest Facilities"
+      },
+      {
+        "id": "m8",
+        "name": "独特荒野",
+        "sub": "Unique Wilderness"
+      },
+      {
+        "id": "m9",
+        "name": "轻越野跑",
+        "sub": "Trail Running"
+      },
+      {
+        "id": "m10",
+        "name": "科技感知",
+        "sub": "Tech Perception"
+      },
+      {
+        "id": "m11",
+        "name": "便捷通行",
+        "sub": "Accessible Transit"
+      },
+      {
+        "id": "m12",
+        "name": "科普教育",
+        "sub": "Science Education"
+      },
+      {
+        "id": "m13",
+        "name": "缺乏归属感",
+        "sub": "Lack of Belonging"
+      },
+      {
+        "id": "m14",
+        "name": "趣味互动",
+        "sub": "Fun Interaction"
+      },
+      {
+        "id": "m15",
+        "name": "风景打卡点",
+        "sub": "Scenic Photo Spots"
+      },
+      {
+        "id": "m16",
+        "name": "便民休憩设施",
+        "sub": "Public Rest Areas"
+      },
+      {
+        "id": "m17",
+        "name": "优美绿化",
+        "sub": "Beautiful Greenery"
+      },
+      {
+        "id": "m18",
+        "name": "安静场所",
+        "sub": "Quiet Places"
+      },
+      {
+        "id": "m19",
+        "name": "无障碍设施",
+        "sub": "Barrier-free Access"
+      },
+      {
+        "id": "m20",
+        "name": "娱乐设施",
+        "sub": "Entertainment"
+      },
+      {
+        "id": "b1",
+        "name": "活力运动",
+        "sub": "Sports"
+      },
+      {
+        "id": "b2",
+        "name": "人性关怀",
+        "sub": "Humanized"
+      },
+      {
+        "id": "b3",
+        "name": "文化印记",
+        "sub": "Cultures"
+      },
+      {
+        "id": "b4",
+        "name": "绿意公园",
+        "sub": "Green Park"
+      }
+    ],
+    "links": [
+      {
+        "id": "cl1",
+        "source": "a1",
+        "target": "m1",
+        "value": 5
+      },
+      {
+        "id": "cl2",
+        "source": "a1",
+        "target": "m2",
+        "value": 2
+      },
+      {
+        "id": "cl3",
+        "source": "a1",
+        "target": "m3",
+        "value": 3
+      },
+      {
+        "id": "cl4",
+        "source": "a1",
+        "target": "m4",
+        "value": 2.5
+      },
+      {
+        "id": "cl5",
+        "source": "a1",
+        "target": "m5",
+        "value": 4.5
+      },
+      {
+        "id": "cl6",
+        "source": "a1",
+        "target": "m6",
+        "value": 3.5
+      },
+      {
+        "id": "cl7",
+        "source": "a1",
+        "target": "m7",
+        "value": 1.5
+      },
+      {
+        "id": "cl8",
+        "source": "a1",
+        "target": "m8",
+        "value": 2.5
+      },
+      {
+        "id": "cl9",
+        "source": "a1",
+        "target": "m9",
+        "value": 5
+      },
+      {
+        "id": "cl10",
+        "source": "a1",
+        "target": "m10",
+        "value": 3
+      },
+      {
+        "id": "cl11",
+        "source": "a1",
+        "target": "m11",
+        "value": 2
+      },
+      {
+        "id": "cl12",
+        "source": "a1",
+        "target": "m12",
+        "value": 2
+      },
+      {
+        "id": "cl13",
+        "source": "a1",
+        "target": "m13",
+        "value": 1
+      },
+      {
+        "id": "cl14",
+        "source": "a1",
+        "target": "m14",
+        "value": 2
+      },
+      {
+        "id": "cl15",
+        "source": "a1",
+        "target": "m15",
+        "value": 6.5
+      },
+      {
+        "id": "cl16",
+        "source": "a1",
+        "target": "m16",
+        "value": 1.5
+      },
+      {
+        "id": "cl17",
+        "source": "a1",
+        "target": "m17",
+        "value": 2.5
+      },
+      {
+        "id": "cl18",
+        "source": "a1",
+        "target": "m18",
+        "value": 1.5
+      },
+      {
+        "id": "cl19",
+        "source": "a1",
+        "target": "m19",
+        "value": 0.5
+      },
+      {
+        "id": "cl20",
+        "source": "a1",
+        "target": "m20",
+        "value": 2
+      },
+      {
+        "id": "cl21",
+        "source": "a2",
+        "target": "m1",
+        "value": 1
+      },
+      {
+        "id": "cl22",
+        "source": "a2",
+        "target": "m2",
+        "value": 1.5
+      },
+      {
+        "id": "cl23",
+        "source": "a2",
+        "target": "m3",
+        "value": 1
+      },
+      {
+        "id": "cl24",
+        "source": "a2",
+        "target": "m4",
+        "value": 1
+      },
+      {
+        "id": "cl25",
+        "source": "a2",
+        "target": "m5",
+        "value": 0.8
+      },
+      {
+        "id": "cl26",
+        "source": "a2",
+        "target": "m6",
+        "value": 0.5
+      },
+      {
+        "id": "cl27",
+        "source": "a2",
+        "target": "m7",
+        "value": 1
+      },
+      {
+        "id": "cl28",
+        "source": "a2",
+        "target": "m8",
+        "value": 0.8
+      },
+      {
+        "id": "cl29",
+        "source": "a2",
+        "target": "m9",
+        "value": 1
+      },
+      {
+        "id": "cl30",
+        "source": "a2",
+        "target": "m10",
+        "value": 0.5
+      },
+      {
+        "id": "cl31",
+        "source": "a2",
+        "target": "m11",
+        "value": 0.8
+      },
+      {
+        "id": "cl32",
+        "source": "a2",
+        "target": "m12",
+        "value": 1
+      },
+      {
+        "id": "cl33",
+        "source": "a2",
+        "target": "m13",
+        "value": 0.5
+      },
+      {
+        "id": "cl34",
+        "source": "a2",
+        "target": "m14",
+        "value": 0.6
+      },
+      {
+        "id": "cl35",
+        "source": "a2",
+        "target": "m15",
+        "value": 1.5
+      },
+      {
+        "id": "cl36",
+        "source": "a2",
+        "target": "m16",
+        "value": 1
+      },
+      {
+        "id": "cl37",
+        "source": "a2",
+        "target": "m17",
+        "value": 1.2
+      },
+      {
+        "id": "cl38",
+        "source": "a2",
+        "target": "m18",
+        "value": 1.5
+      },
+      {
+        "id": "cl39",
+        "source": "a2",
+        "target": "m19",
+        "value": 0.5
+      },
+      {
+        "id": "cl40",
+        "source": "a2",
+        "target": "m20",
+        "value": 1
+      },
+      {
+        "id": "cl41",
+        "source": "a3",
+        "target": "m1",
+        "value": 1.5
+      },
+      {
+        "id": "cl42",
+        "source": "a3",
+        "target": "m2",
+        "value": 1.2
+      },
+      {
+        "id": "cl43",
+        "source": "a3",
+        "target": "m3",
+        "value": 0.5
+      },
+      {
+        "id": "cl44",
+        "source": "a3",
+        "target": "m4",
+        "value": 1
+      },
+      {
+        "id": "cl45",
+        "source": "a3",
+        "target": "m5",
+        "value": 0.4
+      },
+      {
+        "id": "cl46",
+        "source": "a3",
+        "target": "m6",
+        "value": 0.6
+      },
+      {
+        "id": "cl47",
+        "source": "a3",
+        "target": "m7",
+        "value": 1.2
+      },
+      {
+        "id": "cl48",
+        "source": "a3",
+        "target": "m8",
+        "value": 0.5
+      },
+      {
+        "id": "cl49",
+        "source": "a3",
+        "target": "m9",
+        "value": 0.5
+      },
+      {
+        "id": "cl50",
+        "source": "a3",
+        "target": "m10",
+        "value": 0.3
+      },
+      {
+        "id": "cl51",
+        "source": "a3",
+        "target": "m11",
+        "value": 1
+      },
+      {
+        "id": "cl52",
+        "source": "a3",
+        "target": "m12",
+        "value": 1.2
+      },
+      {
+        "id": "cl53",
+        "source": "a3",
+        "target": "m13",
+        "value": 1
+      },
+      {
+        "id": "cl54",
+        "source": "a3",
+        "target": "m14",
+        "value": 0.2
+      },
+      {
+        "id": "cl55",
+        "source": "a3",
+        "target": "m15",
+        "value": 0.6
+      },
+      {
+        "id": "cl56",
+        "source": "a3",
+        "target": "m16",
+        "value": 1.2
+      },
+      {
+        "id": "cl57",
+        "source": "a3",
+        "target": "m17",
+        "value": 1
+      },
+      {
+        "id": "cl58",
+        "source": "a3",
+        "target": "m18",
+        "value": 1.8
+      },
+      {
+        "id": "cl59",
+        "source": "a3",
+        "target": "m19",
+        "value": 1.8
+      },
+      {
+        "id": "cl60",
+        "source": "a3",
+        "target": "m20",
+        "value": 1
+      },
+      {
+        "id": "cl61",
+        "source": "a4",
+        "target": "m1",
+        "value": 0.5
+      },
+      {
+        "id": "cl62",
+        "source": "a4",
+        "target": "m2",
+        "value": 0.3
+      },
+      {
+        "id": "cl63",
+        "source": "a4",
+        "target": "m3",
+        "value": 0.5
+      },
+      {
+        "id": "cl64",
+        "source": "a4",
+        "target": "m4",
+        "value": 0.5
+      },
+      {
+        "id": "cl65",
+        "source": "a4",
+        "target": "m5",
+        "value": 0.3
+      },
+      {
+        "id": "cl66",
+        "source": "a4",
+        "target": "m6",
+        "value": 0.4
+      },
+      {
+        "id": "cl67",
+        "source": "a4",
+        "target": "m7",
+        "value": 0.3
+      },
+      {
+        "id": "cl68",
+        "source": "a4",
+        "target": "m8",
+        "value": 0.2
+      },
+      {
+        "id": "cl69",
+        "source": "a4",
+        "target": "m9",
+        "value": 0.5
+      },
+      {
+        "id": "cl70",
+        "source": "a4",
+        "target": "m10",
+        "value": 0.2
+      },
+      {
+        "id": "cl71",
+        "source": "a4",
+        "target": "m11",
+        "value": 0.2
+      },
+      {
+        "id": "cl72",
+        "source": "a4",
+        "target": "m12",
+        "value": 0.8
+      },
+      {
+        "id": "cl73",
+        "source": "a4",
+        "target": "m13",
+        "value": 0.5
+      },
+      {
+        "id": "cl74",
+        "source": "a4",
+        "target": "m14",
+        "value": 0.2
+      },
+      {
+        "id": "cl75",
+        "source": "a4",
+        "target": "m15",
+        "value": 0.4
+      },
+      {
+        "id": "cl76",
+        "source": "a4",
+        "target": "m16",
+        "value": 0.3
+      },
+      {
+        "id": "cl77",
+        "source": "a4",
+        "target": "m17",
+        "value": 0.3
+      },
+      {
+        "id": "cl78",
+        "source": "a4",
+        "target": "m18",
+        "value": 0.2
+      },
+      {
+        "id": "cl79",
+        "source": "a4",
+        "target": "m19",
+        "value": 0.2
+      },
+      {
+        "id": "cl80",
+        "source": "a4",
+        "target": "m20",
+        "value": 2
+      },
+      {
+        "id": "cl81",
+        "source": "m1",
+        "target": "b1",
+        "value": 8.0
+      },
+      {
+        "id": "cl82",
+        "source": "m2",
+        "target": "b4",
+        "value": 5.0
+      },
+      {
+        "id": "cl83",
+        "source": "m3",
+        "target": "b2",
+        "value": 5.0
+      },
+      {
+        "id": "cl84",
+        "source": "m4",
+        "target": "b2",
+        "value": 5.0
+      },
+      {
+        "id": "cl85",
+        "source": "m5",
+        "target": "b1",
+        "value": 6.0
+      },
+      {
+        "id": "cl86",
+        "source": "m6",
+        "target": "b3",
+        "value": 5.0
+      },
+      {
+        "id": "cl87",
+        "source": "m7",
+        "target": "b2",
+        "value": 4.0
+      },
+      {
+        "id": "cl88",
+        "source": "m8",
+        "target": "b4",
+        "value": 4.0
+      },
+      {
+        "id": "cl89",
+        "source": "m9",
+        "target": "b1",
+        "value": 7.0
+      },
+      {
+        "id": "cl90",
+        "source": "m10",
+        "target": "b3",
+        "value": 4.0
+      },
+      {
+        "id": "cl91",
+        "source": "m11",
+        "target": "b2",
+        "value": 4.0
+      },
+      {
+        "id": "cl92",
+        "source": "m12",
+        "target": "b3",
+        "value": 5.0
+      },
+      {
+        "id": "cl93",
+        "source": "m13",
+        "target": "b2",
+        "value": 3.0
+      },
+      {
+        "id": "cl94",
+        "source": "m14",
+        "target": "b3",
+        "value": 3.0000000000000004
+      },
+      {
+        "id": "cl95",
+        "source": "m15",
+        "target": "b3",
+        "value": 9.0
+      },
+      {
+        "id": "cl96",
+        "source": "m16",
+        "target": "b2",
+        "value": 4.0
+      },
+      {
+        "id": "cl97",
+        "source": "m17",
+        "target": "b4",
+        "value": 5.0
+      },
+      {
+        "id": "cl98",
+        "source": "m18",
+        "target": "b4",
+        "value": 5.0
+      },
+      {
+        "id": "cl99",
+        "source": "m19",
+        "target": "b2",
+        "value": 3.0
+      },
+      {
+        "id": "cl100",
+        "source": "m20",
+        "target": "b1",
+        "value": 6
+      }
+    ],
+    "options": {
+      "theme": "editorial",
+      "colorMode": "depth",
+      "labelStyle": "block",
+      "labelMode": "percentColumn",
+      "showSub": true,
+      "gradient": true,
+      "linkOpacity": 0.68,
+      "fontSize": 11,
+      "nodeWidth": 14,
+      "nodePadding": 6,
+      "iterations": 0,
+      "manualOrder": true,
+      "curve": "bump",
+      "align": "justify"
+    }
+  },
+
   park: {
     title: '园区客流来源与去向',
     subtitle: '示例数据 · 单位：人次 / 日',
+    options: {
+      theme: 'editorial',
+      colorMode: 'depth',
+      labelStyle: 'block',
+      labelMode: 'percentColumn',
+      showSub: true,
+      gradient: true,
+      linkOpacity: 0.6,
+      fontSize: 13
+    },
     nodes: [
-      { id: 'n1', name: '本地居民' },
-      { id: 'n2', name: '园区员工' },
-      { id: 'n3', name: '访客客户' },
-      { id: 'n4', name: '在校学生' },
-      { id: 'n5', name: '驾车到达' },
-      { id: 'n6', name: '地铁换乘' },
-      { id: 'n7', name: '公交到达' },
-      { id: 'n8', name: '骑行步行' },
-      { id: 'n9', name: '办公区' },
-      { id: 'n10', name: '研发楼' },
-      { id: 'n11', name: '配套商业' },
-      { id: 'n12', name: '公共活动区' },
-      { id: 'n13', name: '园区总人流' }
+      { id: 'n1', name: '本地居民', sub: 'Local Residents' },
+      { id: 'n2', name: '园区员工', sub: 'Park Staff' },
+      { id: 'n3', name: '访客客户', sub: 'Visitors' },
+      { id: 'n4', name: '在校学生', sub: 'Students' },
+      { id: 'n5', name: '驾车到达', sub: 'By Car' },
+      { id: 'n6', name: '地铁换乘', sub: 'Metro Transfer' },
+      { id: 'n7', name: '公交到达', sub: 'By Bus' },
+      { id: 'n8', name: '骑行步行', sub: 'Bike / Walk' },
+      { id: 'n9', name: '办公区', sub: 'Office Area' },
+      { id: 'n10', name: '研发楼', sub: 'R&D Building' },
+      { id: 'n11', name: '配套商业', sub: 'Retail' },
+      { id: 'n12', name: '公共活动区', sub: 'Public Activity' },
+      { id: 'n13', name: '园区总人流', sub: 'Total Visitors' }
     ],
     links: [
       { id: 'l1', source: 'n1', target: 'n5', value: 320 },

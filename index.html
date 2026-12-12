@@ -115,7 +115,7 @@
 
     <section class="panel" data-panel="data">
       <div class="panel-body">
-        <p class="tip">粘贴 <b>源,目标,数值</b> 三列数据即可自动生成节点与连线；也可直接粘贴 JSON。</p>
+        <p class="tip">粘贴 <b>源,目标,数值</b> 三列数据即可自动生成节点与连线；也可直接粘贴 JSON。名称写成 <b>中文|English</b> 可附带英文副标题。</p>
         <textarea id="data-text" rows="12" spellcheck="false" placeholder="来源,去向,人数&#10;地铁,办公区,320&#10;公交,研发楼,120"></textarea>
         <div class="field-row">
           <label class="field">
@@ -150,6 +150,13 @@
           <select id="st-theme"></select>
         </label>
         <label class="field">
+          <span>着色方式</span>
+          <select id="st-color-mode">
+            <option value="index">按节点顺序</option>
+            <option value="depth">按列分层着色</option>
+          </select>
+        </label>
+        <label class="field">
           <span>对齐方式</span>
           <select id="st-align">
             <option value="justify">两端对齐（justify）</option>
@@ -171,9 +178,17 @@
           <span>标签内容</span>
           <select id="st-label-mode">
             <option value="value">名称 + 数值</option>
-            <option value="percent">名称 + 占比</option>
+            <option value="percent">名称 + 占比（相对最大值）</option>
+            <option value="percentColumn">名称 + 占比（按列合计）</option>
             <option value="name">仅名称</option>
             <option value="off">隐藏标签</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>标签样式</span>
+          <select id="st-label-style">
+            <option value="text">纯文字标签</option>
+            <option value="block">端部色块标签（杂志风）</option>
           </select>
         </label>
         <label class="field range">
@@ -195,6 +210,10 @@
         <label class="field check">
           <input id="st-gradient" type="checkbox">
           <span>连线使用源→目标渐变色</span>
+        </label>
+        <label class="field check">
+          <input id="st-show-sub" type="checkbox">
+          <span>显示节点副标题（英文 / 备注）</span>
         </label>
         <label class="field check">
           <input id="st-manual-order" type="checkbox">
