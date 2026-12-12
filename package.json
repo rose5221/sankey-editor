@@ -1,0 +1,12 @@
+{
+  "name": "sankey-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "基于 d3-sankey 的在线桑基图生成与编辑网站",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "license": "MIT"
+}

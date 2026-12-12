@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sankey Studio · 在线桑基图生成器</title>
+<meta name="description" content="基于 d3-sankey 的在线桑基图编辑器：可视化编辑节点与连线、CSV/JSON 导入、SVG/PNG 导出、一键分享。">
+<meta property="og:title" content="Sankey Studio · 在线桑基图生成器">
+<meta property="og:description" content="基于 d3-sankey 的纯前端桑基图编辑器：可视化编辑节点与连线、CSV/JSON 导入、SVG/PNG 导出、一键分享。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rose5221.github.io/sankey-editor/">
+<meta property="og:image" content="https://rose5221.github.io/sankey-editor/docs/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6bff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Crect x='7' y='9' width='4' height='14' rx='1.5' fill='white'/%3E%3Crect x='14' y='13' width='4' height='10' rx='1.5' fill='white' opacity='.85'/%3E%3Crect x='21' y='7' width='4' height='16' rx='1.5' fill='white' opacity='.7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="8" fill="#2f6bff"></rect><rect x="7" y="9" width="4" height="14" rx="1.5" fill="#fff"></rect><rect x="14" y="13" width="4" height="10" rx="1.5" fill="#fff" opacity=".85"></rect><rect x="21" y="7" width="4" height="16" rx="1.5" fill="#fff" opacity=".7"></rect></svg>
+    </span>
+    <span class="brand-text">
+      <strong>Sankey Studio</strong>
+      <small>基于 d3-sankey 的在线桑基图生成器</small>
+    </span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" data-action="new">新建</button>
+    <div class="menu" data-menu="samples">
+      <button class="btn" data-action="toggle-menu">示例 &#9662;</button>
+      <div class="menu-list" role="menu"></div>
+    </div>
+    <div class="menu" data-menu="import">
+      <button class="btn" data-action="toggle-menu">导入 &#9662;</button>
+      <div class="menu-list" role="menu">
+        <button data-action="import-json">导入 JSON 文件</button>
+        <button data-action="import-csv">导入 CSV / 表格文件</button>
+        <button data-action="import-clipboard">从剪贴板粘贴</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="export">
+      <button class="btn primary" data-action="toggle-menu">导出 &#9662;</button>
+      <div class="menu-list" role="menu">
+        <button data-action="export-json">导出 JSON（可再次导入）</button>
+        <button data-action="export-svg">导出 SVG 矢量图</button>
+        <button data-action="export-png">导出 PNG 图片</button>
+        <button data-action="export-csv">导出 CSV 表格</button>
+        <button data-action="copy-svg">复制 SVG 代码</button>
+        <button data-action="copy-embed">复制嵌入 HTML 代码</button>
+      </div>
+    </div>
+    <span class="vsep"></span>
+    <button class="btn icon" data-action="undo" title="撤销 (Ctrl/Command + Z)">&#8630;</button>
+    <button class="btn icon" data-action="redo" title="重做 (Ctrl/Command + Shift + Z)">&#8631;</button>
+    <button class="btn accent" data-action="share">分享链接</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="nodes" role="tab">节点</button>
+      <button class="tab" data-tab="links" role="tab">连线</button>
+      <button class="tab" data-tab="data" role="tab">数据</button>
+      <button class="tab" data-tab="style" role="tab">样式</button>
+    </nav>
+
+    <section class="panel is-active" data-panel="nodes">
+      <div class="field-row">
+        <label class="field">
+          <span>标题</span>
+          <input id="chart-title" type="text" placeholder="未命名图表" maxlength="60">
+        </label>
+        <label class="field">
+          <span>副标题</span>
+          <input id="chart-subtitle" type="text" placeholder="可选" maxlength="80">
+        </label>
+      </div>
+      <div class="panel-body">
+        <div class="table-wrap">
+          <table class="grid" id="nodes-table">
+            <thead>
+              <tr><th class="col-name">名称</th><th class="col-num">数值</th><th class="col-act"></th></tr>
+            </thead>
+            <tbody id="nodes-body"></tbody>
+          </table>
+        </div>
+        <button class="btn block" data-action="add-node">＋ 添加节点</button>
+        <p class="tip">双击画布中的节点即可在此重命名；拖动节点可调整上下顺序。</p>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="links">
+      <div class="panel-body">
+        <div class="add-link">
+          <select id="link-src" aria-label="源节点"></select>
+          <span class="arrow">&rarr;</span>
+          <select id="link-dst" aria-label="目标节点"></select>
+          <input id="link-value" type="number" min="0" step="1" value="10" aria-label="数值">
+          <button class="btn" data-action="add-link">添加</button>
+        </div>
+        <div class="table-wrap">
+          <table class="grid" id="links-table">
+            <thead>
+              <tr><th>源</th><th>目标</th><th class="col-num">数值</th><th class="col-act"></th></tr>
+            </thead>
+            <tbody id="links-body"></tbody>
+          </table>
+        </div>
+        <button class="btn block" data-action="add-node">＋ 添加节点</button>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="data">
+      <div class="panel-body">
+        <p class="tip">粘贴 <b>源,目标,数值</b> 三列数据即可自动生成节点与连线；也可直接粘贴 JSON。</p>
+        <textarea id="data-text" rows="12" spellcheck="false" placeholder="来源,去向,人数&#10;地铁,办公区,320&#10;公交,研发楼,120"></textarea>
+        <div class="field-row">
+          <label class="field">
+            <span>数据格式</span>
+            <select id="data-format">
+              <option value="auto">自动识别</option>
+              <option value="csv">CSV / 表格</option>
+              <option value="json">JSON</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>&nbsp;</span>
+            <button class="btn block" data-action="apply-data">应用到画布</button>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-action="fill-sample-data">试填示例</button>
+          <button class="btn" data-action="clear-data">清空</button>
+        </div>
+        <hr class="rule">
+        <div class="btn-row">
+          <button class="btn" data-action="import-json">导入 JSON 文件</button>
+          <button class="btn" data-action="import-csv">导入 CSV 文件</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="style">
+      <div class="panel-body">
+        <label class="field">
+          <span>配色主题</span>
+          <select id="st-theme"></select>
+        </label>
+        <label class="field">
+          <span>对齐方式</span>
+          <select id="st-align">
+            <option value="justify">两端对齐（justify）</option>
+            <option value="left">靠左（left）</option>
+            <option value="center">居中（center）</option>
+            <option value="right">靠右（right）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>连线曲线</span>
+          <select id="st-curve">
+            <option value="bump">平滑弧线（bump）</option>
+            <option value="linear">直线（linear）</option>
+            <option value="monotone">单调曲线（monotone）</option>
+            <option value="step">阶梯（step）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>标签内容</span>
+          <select id="st-label-mode">
+            <option value="value">名称 + 数值</option>
+            <option value="percent">名称 + 占比</option>
+            <option value="name">仅名称</option>
+            <option value="off">隐藏标签</option>
+          </select>
+        </label>
+        <label class="field range">
+          <span>节点宽度 <b id="st-node-width-val">18</b></span>
+          <input id="st-node-width" type="range" min="6" max="40" step="1" value="18">
+        </label>
+        <label class="field range">
+          <span>节点间距 <b id="st-node-padding-val">14</b></span>
+          <input id="st-node-padding" type="range" min="4" max="48" step="1" value="14">
+        </label>
+        <label class="field range">
+          <span>连线不透明度 <b id="st-link-opacity-val">45%</b></span>
+          <input id="st-link-opacity" type="range" min="10" max="100" step="5" value="45">
+        </label>
+        <label class="field range">
+          <span>字号 <b id="st-font-size-val">13</b></span>
+          <input id="st-font-size" type="range" min="9" max="22" step="1" value="13">
+        </label>
+        <label class="field check">
+          <input id="st-gradient" type="checkbox">
+          <span>连线使用源→目标渐变色</span>
+        </label>
+        <label class="field check">
+          <input id="st-manual-order" type="checkbox">
+          <span>手动锁定节点上下顺序（拖动后生效）</span>
+        </label>
+        <label class="field">
+          <span>背景色</span>
+          <input id="st-bg" type="color" value="#ffffff">
+        </label>
+        <label class="field">
+          <span>画布尺寸</span>
+          <select id="st-canvas">
+            <option value="responsive">自适应窗口</option>
+            <option value="1920x1080">1920 × 1080</option>
+            <option value="1600x900">1600 × 900</option>
+            <option value="1280x720">1280 × 720</option>
+            <option value="1080x1080">1080 × 1080</option>
+            <option value="1200x800">1200 × 800</option>
+          </select>
+        </label>
+        <button class="btn block" data-action="reset-style">恢复默认样式</button>
+      </div>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div class="stage-bar">
+      <div class="stage-hint">双击节点重命名 · 拖动节点调序 · 滚轮缩放 · 右键或空白处拖动平移</div>
+      <div class="stage-tools">
+        <label class="mini-field">画布
+          <select id="stage-canvas-size">
+            <option value="responsive">自适应</option>
+            <option value="1920x1080">1920 × 1080</option>
+            <option value="1600x900">1600 × 900</option>
+            <option value="1280x720">1280 × 720</option>
+            <option value="1080x1080">1080 × 1080</option>
+            <option value="1200x800">1200 × 800</option>
+          </select>
+        </label>
+        <button class="btn icon" data-action="zoom-out" title="缩小">&minus;</button>
+        <button class="btn icon" data-action="zoom-fit" title="适应窗口">&#9635;</button>
+        <button class="btn icon" data-action="zoom-in" title="放大">＋</button>
+      </div>
+    </div>
+    <div class="canvas-wrap" id="canvas-wrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="桑基图画布">
+        <g id="viewport"></g>
+      </svg>
+      <div class="canvas-banner" id="canvas-banner" hidden></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <strong>还没有数据</strong>
+        <span>点击左侧「添加节点」，或在「数据」页粘贴 CSV，或选择一个示例开始。</span>
+      </div>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </div>
+    <footer class="statusbar" id="statusbar">
+      <span id="status-text">就绪</span>
+      <span class="status-meta" id="status-meta"></span>
+    </footer>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="file-json" accept=".json,application/json" hidden>
+<input type="file" id="file-csv" accept=".csv,.tsv,.txt,text/csv" hidden>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/d3-sankey.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
